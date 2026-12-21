@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Heart, ShoppingBag } from 'lucide-react'
 import { formatPrice } from '../utils/formatPrice'
@@ -5,6 +6,20 @@ import { formatPrice } from '../utils/formatPrice'
 // Featured content is passed in as props from Home.jsx and 
 // with sensible fallbacks so the section never breaks if a field is missing
 export default function Hero({ heroProduct }) {
+  const images = heroProduct?.images ?? []
+  const [activeImage, setActiveImage] = useState(0)
+
+  useEffect(() => {
+    setActiveImage(0)
+    if (images.length < 2) return
+
+    const interval = setInterval(() => {
+      setActiveImage((current) => (current + 1) % images.length)
+    }, 5000)
+
+    return () => clearInterval(interval)
+  }, [heroProduct?.slug, images.length])
+
   return (
     <section className="max-w-7xl mx-auto px-4 pt-6 pb-2">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -16,11 +31,14 @@ export default function Hero({ heroProduct }) {
 
           {heroProduct ? (
             <>
-              <img
-                src={heroProduct.images?.[0]?.url}
-                alt={heroProduct.name}
-                className="absolute inset-x-8 top-20 bottom-24 mx-auto object-contain drop-shadow-2xl"
-              />
+              {images[activeImage]?.url && (
+                <img
+                  key={images[activeImage].url}
+                  src={images[activeImage].url}
+                  alt={`${heroProduct.name} image ${activeImage + 1} of ${images.length}`}
+                  className="absolute inset-0 z-0 h-full w-full object-cover drop-shadow-2xl transition-opacity duration-500"
+                />
+              )}
               <div className="relative z-10 flex items-end justify-between">
                 <div className="bg-cream/90 backdrop-blur-sm rounded-2xl px-4 py-2">
                   <p className="font-heading font-semibold text-ink">
