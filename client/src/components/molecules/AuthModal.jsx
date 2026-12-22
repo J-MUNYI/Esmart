@@ -67,30 +67,31 @@ export default function AuthModal() {
           authModalOpen ? 'translate-y-0 scale-100' : 'translate-y-4 scale-95'
         }`}
       >
-        <button
-          onClick={closeAuthModal}
-          aria-label="Close"
-          className="absolute top-4 right-4 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full hover:bg-warm-cream"
-        >
-          <X size={20} />
-        </button>
-
-        <div className="flex gap-2 mb-6 bg-warm-cream rounded-full p-1">
+        <div className="flex items-center gap-3 mb-6">
+          <div className="flex flex-1 gap-2 bg-warm-cream rounded-full p-1">
+            <button
+              onClick={() => setTab('login')}
+              className={`flex-1 min-h-[44px] rounded-full font-heading text-sm font-medium transition-colors ${
+                tab === 'login' ? 'bg-deep-rose text-cream' : 'text-ink'
+              }`}
+            >
+              Log In
+            </button>
+            <button
+              onClick={() => setTab('signup')}
+              className={`flex-1 min-h-[44px] rounded-full font-heading text-sm font-medium transition-colors ${
+                tab === 'signup' ? 'bg-deep-rose text-cream' : 'text-ink'
+              }`}
+            >
+              Sign Up
+            </button>
+          </div>
           <button
-            onClick={() => setTab('login')}
-            className={`flex-1 min-h-[44px] rounded-full font-heading text-sm font-medium transition-colors ${
-              tab === 'login' ? 'bg-deep-rose text-cream' : 'text-ink'
-            }`}
+            onClick={closeAuthModal}
+            aria-label="Close"
+            className="shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-full hover:bg-warm-cream"
           >
-            Log In
-          </button>
-          <button
-            onClick={() => setTab('signup')}
-            className={`flex-1 min-h-[44px] rounded-full font-heading text-sm font-medium transition-colors ${
-              tab === 'signup' ? 'bg-deep-rose text-cream' : 'text-ink'
-            }`}
-          >
-            Sign Up
+            <X size={20} />
           </button>
         </div>
 
