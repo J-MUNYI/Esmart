@@ -56,8 +56,18 @@ export function AuthProvider({ children }) {
     dispatch({ type: 'LOGOUT' })
   }
 
+  const forgotPassword = async (email) => {
+    const { data } = await api.post('/auth/forgot-password', { email })
+    return data
+  }
+
+  const resetPassword = async ({ email, token, password }) => {
+    const { data } = await api.post('/auth/reset-password', { email, token, password })
+    return data
+  }
+
   return (
-    <AuthContext.Provider value={{ ...state, login, register, logout }}>
+    <AuthContext.Provider value={{ ...state, login, register, logout, forgotPassword, resetPassword }}>
       {children}
     </AuthContext.Provider>
   )

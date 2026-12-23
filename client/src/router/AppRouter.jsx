@@ -14,6 +14,7 @@ import Wishlist from '../pages/Wishlist'
 import Cart from '../pages/Cart'
 import Checkout from '../pages/Checkout'
 import Account from '../pages/Account'
+import ResetPassword from '../pages/ResetPassword'
 import NotFound from '../pages/NotFound'
 
 export default function AppRouter() {
@@ -27,6 +28,7 @@ export default function AppRouter() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/product/:slug" element={<ProductDetail />} />
           <Route path="/about" element={<About />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
           <Route
             path="/wishlist"
             element={

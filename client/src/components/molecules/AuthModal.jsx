@@ -6,13 +6,14 @@ import { useUI } from '../../context/UIContext'
 
 export default function AuthModal() {
   const { authModalOpen, authModalTab, closeAuthModal, showToast } = useUI()
-  const { login, register } = useAuth()
+  const { login, register, forgotPassword } = useAuth()
 
   const [tab, setTab] = useState(authModalTab)
   const [form, setForm] = useState({ name: '', email: '', password: '' })
   const [status, setStatus] = useState('idle')
   const [error, setError] = useState(null)
   const [showPassword, setShowPassword] = useState(false)
+  const [resetNotice, setResetNotice] = useState(null)
 
   if (authModalOpen && tab !== authModalTab && status === 'idle') {
     setTab(authModalTab)
@@ -22,6 +23,7 @@ export default function AuthModal() {
     e.preventDefault()
     setStatus('loading')
     setError(null)
+    setResetNotice(null)
     try {
       if (tab === 'signup') {
         await register(form.name, form.email, form.password)
@@ -43,8 +45,32 @@ export default function AuthModal() {
     setStatus('idle')
   }
 
-  const handleForgotPassword = () => {
-    showToast('Forgot password feature coming soon!')
+  const handleForgotPassword = async () => {
+    const email = form.email.trim()
+    if (!email) {
+      setError('Enter your email address first, then click Forgot password.')
+      return
+    }
+
+    setStatus('loading')
+    setError(null)
+    setResetNotice(null)
+    try {
+      const data = await forgotPassword(email)
+      if (data.resetUrl) {
+        setResetNotice({ message: data.message, resetUrl: data.resetUrl })
+      } else {
+        showToast('Password reset link sent. Check your email.')
+        setResetNotice({ message: data.message || 'Password reset link sent. Check your email.' })
+      }
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          "We couldn't send a reset link right now. Please try again."
+      )
+    } finally {
+      setStatus('idle')
+    }
   }
 
   return (
@@ -162,10 +188,25 @@ export default function AuthModal() {
             <button
               type="button"
               onClick={handleForgotPassword}
-              className="text-xs font-body text-deep-rose hover:text-[#b96868] -ml-1"
+              disabled={status === 'loading'}
+              className="text-xs font-body text-deep-rose hover:text-[#b96868] -ml-1 disabled:opacity-60"
             >
-              Forgot password?
+              {status === 'loading' ? 'Sending reset link…' : 'Forgot password?'}
             </button>
+          )}
+
+          {resetNotice && (
+            <div role="status" className="text-sm font-body text-slate bg-warm-cream rounded-xl p-3 space-y-2">
+              <p>{resetNotice.message}</p>
+              {resetNotice.resetUrl && (
+                <a
+                  href={resetNotice.resetUrl}
+                  className="text-deep-rose underline break-all"
+                >
+                  Open reset link (development)
+                </a>
+              )}
+            </div>
           )}
 
           {error && (
