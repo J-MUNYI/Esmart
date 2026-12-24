@@ -134,7 +134,7 @@ router.post(
       const { email } = req.body;
       const user = await User.findOne({ email: email.toLowerCase().trim() });
 
-      // Always return success to avoid account enumeration.
+      // Return success to avoid account enumeration.
       if (!user) {
         return res.json({ message: 'If an account exists for that email, a reset link has been sent.' });
       }
