@@ -26,7 +26,7 @@ function authReducer(state, action) {
 export function AuthProvider({ children }) {
   const [state, dispatch] = useReducer(authReducer, initialState)
 
-  // On mount, check if a valid session cookie already exists
+  // On mount check if a valid session cookie already exists
   useEffect(() => {
     const checkAuth = async () => {
       try {
