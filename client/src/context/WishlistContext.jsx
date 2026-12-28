@@ -9,7 +9,7 @@ export function WishlistProvider({ children }) {
   const { openAuthModal, showToast } = useUI()
   const [items, setItems] = useState([])
 
-  // Wishlist lives on the User document (see backend User model),
+  // Wishlist lives on the User document... user backend model,
   // so it resets locally whenever auth state changes.
   useEffect(() => {
     if (user?.wishlist) {
