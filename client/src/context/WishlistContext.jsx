@@ -29,7 +29,7 @@ export function WishlistProvider({ children }) {
       const exists = prev.find((p) => p._id === product._id)
       return exists ? prev.filter((p) => p._id !== product._id) : [...prev, product]
     })
-    // Persist to backend — wishlist routes documented in the API spec
+    // Persist to backend, wishlist routes documented in the API spec
     // (kept optimistic here; wire to api.post/delete '/wishlist/:id' as needed)
   }
 
