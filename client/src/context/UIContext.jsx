@@ -4,7 +4,7 @@ const UIContext = createContext(null)
 
 export function UIProvider({ children }) {
   const [authModalOpen, setAuthModalOpen] = useState(false)
-  const [authModalTab, setAuthModalTab] = useState('login') // 'login' | 'signup'
+  const [authModalTab, setAuthModalTab] = useState('login') // 'login' | 'Signup'
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [toast, setToast] = useState(null) // { message, type }
 
