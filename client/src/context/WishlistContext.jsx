@@ -22,7 +22,7 @@ export function WishlistProvider({ children }) {
   const toggleItem = (product) => {
     if (!user) {
       openAuthModal('signup')
-      showToast('Create a free account to save your favourites 💄')
+      showToast('Create an account to save your favourites 💄')
       return
     }
     setItems((prev) => {
