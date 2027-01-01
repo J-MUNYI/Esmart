@@ -48,7 +48,7 @@ export default function AuthModal() {
   const handleForgotPassword = async () => {
     const email = form.email.trim()
     if (!email) {
-      setError('Enter your email address first, then click Forgot password.')
+      setError('Enter your email address first, then click Forgot Password.')
       return
     }
 
